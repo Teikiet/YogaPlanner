@@ -1,0 +1,66 @@
+[
+  {
+    "id": "puppy-pose",
+    "name": "Puppy Pose",
+    "sanskrit": "Uttāna Śiśāsana",
+    "file": "puppy-pose.jpg",
+    "category": "Warm-up",
+    "credit": "Placeholder photo from Wikimedia Commons (“Yoga at Your Park – Bitilasana”)"
+  },
+  {
+    "id": "downward-dog",
+    "name": "Downward-Facing Dog",
+    "sanskrit": "Adho Mukha Śvānāsana",
+    "file": "downward-dog.jpg",
+    "category": "Standing",
+    "credit": "Placeholder photo from Wikimedia Commons (“Downward-Facing-Dog.JPG”)"
+  },
+  {
+    "id": "warrior-two",
+    "name": "Warrior II",
+    "sanskrit": "Vīrabhadrāsana II",
+    "file": "warrior-two.jpg",
+    "category": "Standing",
+    "credit": "Placeholder photo from Wikimedia Commons (“Virabhadrasana II – Warrior II Pose”)"
+  },
+  {
+    "id": "tree",
+    "name": "Tree Pose",
+    "sanskrit": "Vṛkṣāsana",
+    "file": "tree.jpg",
+    "category": "Standing",
+    "credit": "Placeholder photo from Wikimedia Commons (“Vriksasana Yoga-Asana Nina-Mel”)"
+  },
+  {
+    "id": "child",
+    "name": "Child's Pose",
+    "sanskrit": "Bālāsana",
+    "file": "child.jpg",
+    "category": "Seated",
+    "credit": "Placeholder photo from Wikimedia Commons (“Balasana zamkovoi”)"
+  },
+  {
+    "id": "cobra",
+    "name": "Cobra Pose",
+    "sanskrit": "Bhujaṅgāsana",
+    "file": "cobra.jpg",
+    "category": "Backbend",
+    "credit": "Placeholder photo from Wikimedia Commons (“Bhujangasana Yoga-Asana Nina-Mel”)"
+  },
+  {
+    "id": "seated-twist",
+    "name": "Half Lord of the Fishes",
+    "sanskrit": "Ardha Matsyendrāsana",
+    "file": "seated-twist.jpg",
+    "category": "Twist",
+    "credit": "Placeholder photo from Wikimedia Commons (“Ardha-Matsyendrasana Yoga-Asana Nina-Mel”)"
+  },
+  {
+    "id": "corpse",
+    "name": "Corpse Pose",
+    "sanskrit": "Śavāsana",
+    "file": "corpse.jpg",
+    "category": "Restorative",
+    "credit": "Placeholder photo from Wikimedia Commons (“Shavasana”)"
+  }
+]

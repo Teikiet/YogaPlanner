@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yoga Class Planner</title>
+  <meta name="description" content="Build a yoga class sequence from a pose library, add notes, and download a printable PDF.">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./vendor/Sortable.min.js"></script>
+  <script defer src="./vendor/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#library-panel">Skip to pose library</a>
+
+  <header class="topbar">
+    <div class="topbar__brand">
+      <h1>Yoga Class Planner</h1>
+      <p class="topbar__hint">Data lives in this browser only. Use Export for a backup.</p>
+    </div>
+    <nav class="topbar__actions" aria-label="Class actions">
+      <button type="button" class="btn" id="btn-new">New</button>
+      <button type="button" class="btn" id="btn-save">Save</button>
+      <button type="button" class="btn" id="btn-open">Open</button>
+      <button type="button" class="btn" id="btn-export">Export JSON</button>
+      <button type="button" class="btn" id="btn-import">Import JSON</button>
+      <button type="button" class="btn btn--primary" id="btn-pdf">Download PDF</button>
+    </nav>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Planner panels">
+    <button type="button" class="tab is-active" id="tab-library" role="tab"
+            aria-selected="true" aria-controls="library-panel">Library</button>
+    <button type="button" class="tab" id="tab-sequence" role="tab"
+            aria-selected="false" aria-controls="sequence-panel">Sequence</button>
+  </div>
+
+  <main class="workspace">
+    <section class="panel panel--library" id="library-panel" role="tabpanel" aria-labelledby="tab-library">
+      <div class="panel__head">
+        <h2>Pose library</h2>
+        <button type="button" class="btn btn--small" id="btn-add-pose">+ Add your own pose</button>
+      </div>
+
+      <div class="filters">
+        <label class="field">
+          <span class="field__label">Search</span>
+          <input type="search" id="library-search" placeholder="Pose or Sanskrit name" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field__label">Category</span>
+          <select id="library-category">
+            <option value="">All categories</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="muted" id="library-count" role="status"></p>
+      <div class="library-grid" id="library-grid"></div>
+      <p class="empty" id="library-empty" hidden>No poses match your search.</p>
+      <p class="hint">Click a pose to add it to the end, or drag it into the sequence.</p>
+    </section>
+
+    <section class="panel panel--sequence" id="sequence-panel" role="tabpanel" aria-labelledby="tab-sequence">
+      <form class="meta-grid" id="sequence-meta" autocomplete="off">
+        <label class="field">
+          <span class="field__label">Class title</span>
+          <input type="text" id="seq-title" maxlength="120" placeholder="Morning Flow">
+        </label>
+        <label class="field">
+          <span class="field__label">Teacher</span>
+          <input type="text" id="seq-teacher" maxlength="80" placeholder="Your name">
+        </label>
+        <label class="field field--date">
+          <span class="field__label">Date</span>
+          <input type="date" id="seq-date">
+        </label>
+        <label class="field field--wide">
+          <span class="field__label">Description</span>
+          <textarea id="seq-description" rows="2" maxlength="600"
+                    placeholder="Theme, intention, or class focus"></textarea>
+        </label>
+      </form>
+
+      <div class="sequence-head">
+        <h2>Sequence</h2>
+        <p class="muted" id="sequence-count" role="status"></p>
+      </div>
+
+      <div class="sequence-grid" id="sequence-grid"></div>
+
+      <div class="empty" id="sequence-empty">
+        <p><strong>Your sequence is empty.</strong></p>
+        <p>Pick poses from the library to start building your class.</p>
+        <button type="button" class="btn" id="btn-browse-library">Browse the library</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pagefoot">
+    <p>Saved in this browser only. <strong>Export JSON</strong> is your backup.</p>
+  </footer>
+
+  <dialog class="dialog" id="dialog-pdf" aria-labelledby="pdf-title">
+    <form id="pdf-form">
+      <h2 id="pdf-title">Download PDF</h2>
+      <fieldset class="choices">
+        <legend>Paper size</legend>
+        <label><input type="radio" name="paper" value="a4" checked> A4</label>
+        <label><input type="radio" name="paper" value="letter"> Letter</label>
+      </fieldset>
+      <fieldset class="choices">
+        <legend>Layout</legend>
+        <label><input type="radio" name="layout" value="grid" checked> Grid — four poses per row</label>
+        <label><input type="radio" name="layout" value="list"> List — one pose per row</label>
+      </fieldset>
+      <div class="dialog__actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn--primary" id="pdf-submit">Generate PDF</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="dialog-upload" aria-labelledby="upload-title">
+    <form id="upload-form">
+      <h2 id="upload-title">Add your own pose</h2>
+      <p class="muted">PNG, JPG, or WebP. Stored in this browser only.</p>
+      <label class="field">
+        <span class="field__label">Pose name</span>
+        <input type="text" id="upload-name" maxlength="80" required>
+      </label>
+      <label class="field">
+        <span class="field__label">Image</span>
+        <input type="file" id="upload-file" accept="image/png,image/jpeg,image/webp" required>
+      </label>
+      <img class="upload-preview" id="upload-preview" alt="" hidden>
+      <p class="form-error" id="upload-error" role="alert" hidden></p>
+      <div class="dialog__actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn--primary" id="upload-submit">Add pose</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="dialog-open" aria-labelledby="open-title">
+    <h2 id="open-title">Saved sequences</h2>
+    <ul class="saved-list" id="saved-list"></ul>
+    <p class="empty" id="saved-empty" hidden>No saved sequences yet. Use <strong>Save</strong> to keep a copy.</p>
+    <div class="dialog__actions">
+      <button type="button" class="btn" data-close>Close</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="dialog-save" aria-labelledby="save-title">
+    <form id="save-form">
+      <h2 id="save-title">Save sequence</h2>
+      <label class="field">
+        <span class="field__label">Name for this saved copy</span>
+        <input type="text" id="save-name" maxlength="120" required>
+      </label>
+      <div class="dialog__actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn--primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="dialog-rename" aria-labelledby="rename-title">
+    <form id="rename-form">
+      <h2 id="rename-title">Rename pose</h2>
+      <label class="field">
+        <span class="field__label">Pose name</span>
+        <input type="text" id="rename-name" maxlength="80" required>
+      </label>
+      <div class="dialog__actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn--primary">Rename</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="dialog-confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Are you sure?</h2>
+    <p id="confirm-message"></p>
+    <div class="dialog__actions">
+      <button type="button" class="btn" id="confirm-cancel" autofocus>Cancel</button>
+      <button type="button" class="btn btn--danger" id="confirm-ok">Delete</button>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+
+  <noscript>
+    <p class="empty">This planner needs JavaScript enabled.</p>
+  </noscript>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
