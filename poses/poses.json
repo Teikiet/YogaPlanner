@@ -62,5 +62,110 @@
     "file": "corpse.jpg",
     "category": "Restorative",
     "credit": "Placeholder photo from Wikimedia Commons (“Shavasana”)"
+  },
+  {
+    "id": "mountain",
+    "name": "Mountain Pose",
+    "sanskrit": "Tāḍāsana",
+    "file": "mountain.jpg",
+    "category": "Standing",
+    "credit": "Placeholder photo from Wikimedia Commons (“Tadasana Yoga-Asana Nina-Mel”)"
+  },
+  {
+    "id": "warrior-one",
+    "name": "Warrior I",
+    "sanskrit": "Vīrabhadrāsana I",
+    "file": "warrior-one.jpg",
+    "category": "Standing",
+    "credit": "Placeholder photo from Wikimedia Commons (“Virabhadrasana I – Warrior Pose I”)"
+  },
+  {
+    "id": "triangle",
+    "name": "Triangle Pose",
+    "sanskrit": "Trikoṇāsana",
+    "file": "triangle.jpg",
+    "category": "Standing",
+    "credit": "Placeholder photo from Wikimedia Commons (“Trikonasana Yoga-Asana Nina-Mel”)"
+  },
+  {
+    "id": "chair",
+    "name": "Chair Pose",
+    "sanskrit": "Utkaṭāsana",
+    "file": "chair.jpg",
+    "category": "Standing",
+    "credit": "Placeholder photo from Wikimedia Commons (“Utkatasana Yoga-Asana Nina-Mel”)"
+  },
+  {
+    "id": "plank",
+    "name": "Plank Pose",
+    "sanskrit": "Phalakāsana",
+    "file": "plank.jpg",
+    "category": "Core",
+    "credit": "Placeholder photo from Wikimedia Commons (“Chaturanga-Dandasana high Yoga-Asana Nina-Mel”, straight-arm plank)"
+  },
+  {
+    "id": "chaturanga",
+    "name": "Chaturanga",
+    "sanskrit": "Chaturaṅga Daṇḍāsana",
+    "file": "chaturanga.jpg",
+    "category": "Core",
+    "credit": "Placeholder photo from Wikimedia Commons (“Chaturanga-Dandasana low Yoga-Asana Nina-Mel”)"
+  },
+  {
+    "id": "boat",
+    "name": "Boat Pose",
+    "sanskrit": "Nāvāsana",
+    "file": "boat.jpg",
+    "category": "Core",
+    "credit": "Placeholder photo from Wikimedia Commons (“Paripurna-Navasana Yoga-Asana Nina-Mel”)"
+  },
+  {
+    "id": "bridge",
+    "name": "Bridge Pose",
+    "sanskrit": "Setu Bandhāsana",
+    "file": "bridge.jpg",
+    "category": "Backbend",
+    "credit": "Placeholder photo from Wikimedia Commons (“Setubandhasana oblique view”)"
+  },
+  {
+    "id": "camel",
+    "name": "Camel Pose",
+    "sanskrit": "Uṣṭrāsana",
+    "file": "camel.jpg",
+    "category": "Backbend",
+    "credit": "Placeholder photo from Wikimedia Commons (“Ustrasana – Camel Pose”)"
+  },
+  {
+    "id": "king-pigeon",
+    "name": "King Pigeon Pose",
+    "sanskrit": "Eka Pāda Rājakapotāsana",
+    "file": "king-pigeon.jpg",
+    "category": "Backbend",
+    "credit": "Placeholder photo from Wikimedia Commons (“Eka Pada Rajakapotasana – One Legged Royal Pigeon Pose”)"
+  },
+  {
+    "id": "seated-forward-fold",
+    "name": "Seated Forward Fold",
+    "sanskrit": "Paścimottānāsana",
+    "file": "seated-forward-fold.jpg",
+    "category": "Seated",
+    "credit": "Placeholder photo from Wikimedia Commons (“Paschimottanasana”)"
+  },
+  {
+    "id": "butterfly",
+    "name": "Butterfly Pose",
+    "sanskrit": "Baddha Koṇāsana",
+    "file": "butterfly.jpg",
+    "category": "Seated",
+    "credit": "Placeholder photo from Wikimedia Commons (“Baddha konasana”)"
+  },
+  {
+    "id": "legs-up-wall",
+    "name": "Legs Up the Wall",
+    "sanskrit": "Viparīta Karaṇī",
+    "file": "legs-up-wall.jpg",
+    "category": "Restorative",
+    "credit": "Placeholder photo from Wikimedia Commons (“Viparita-Karani Yoga-Asana Nina-Mel”)"
   }
 ]
+

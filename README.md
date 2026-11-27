@@ -98,7 +98,7 @@ vendor/
 
 ## Placeholder images
 
-The eight starter poses use photos mirrored from Wikimedia Commons so the app is demonstrable out of
+The 21 starter poses use photos mirrored from Wikimedia Commons so the app is demonstrable out of
 the box. They are placeholders: check each file page for licensing and replace them with your own
 images before publishing the site publicly.
 
@@ -115,6 +115,32 @@ images before publishing the site publicly.
   <https://commons.wikimedia.org/wiki/File:Ardha-Matsyendrasana_Yoga-Asana_Nina-Mel.jpg>
 - `Yoga at Your Park - Bitilasana.jpg` —
   <https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bitilasana.jpg>
+- `Tadasana Yoga-Asana Nina-Mel.jpg` —
+  <https://commons.wikimedia.org/wiki/File:Tadasana_Yoga-Asana_Nina-Mel.jpg>
+- `Virabhadrasana I - Warrior Pose I.jpg` —
+  <https://commons.wikimedia.org/wiki/File:Virabhadrasana_I_-_Warrior_Pose_I.jpg>
+- `Trikonasana Yoga-Asana Nina-Mel.jpg` —
+  <https://commons.wikimedia.org/wiki/File:Trikonasana_Yoga-Asana_Nina-Mel.jpg>
+- `Utkatasana Yoga-Asana Nina-Mel.jpg` —
+  <https://commons.wikimedia.org/wiki/File:Utkatasana_Yoga-Asana_Nina-Mel.jpg>
+- `Chaturanga-Dandasana high Yoga-Asana Nina-Mel.jpg` (Plank) —
+  <https://commons.wikimedia.org/wiki/File:Chaturanga-Dandasana_high_Yoga-Asana_Nina-Mel.jpg>
+- `Chaturanga-Dandasana low Yoga-Asana Nina-Mel.jpg` (Chaturanga) —
+  <https://commons.wikimedia.org/wiki/File:Chaturanga-Dandasana_low_Yoga-Asana_Nina-Mel.jpg>
+- `Paripurna-Navasana Yoga-Asana Nina-Mel.jpg` —
+  <https://commons.wikimedia.org/wiki/File:Paripurna-Navasana_Yoga-Asana_Nina-Mel.jpg>
+- `Setubandhasana oblique view.JPG` —
+  <https://commons.wikimedia.org/wiki/File:Setubandhasana_oblique_view.JPG>
+- `Ustrasana - Camel Pose.jpg` —
+  <https://commons.wikimedia.org/wiki/File:Ustrasana_-_Camel_Pose.jpg>
+- `Eka Pada Rajakapotasana - One Legged Royal Pigeon Pose.jpg` —
+  <https://commons.wikimedia.org/wiki/File:Eka_Pada_Rajakapotasana_-_One_Legged_Royal_Pigeon_Pose.jpg>
+- `Paschimottanasana.jpg` —
+  <https://commons.wikimedia.org/wiki/File:Paschimottanasana.jpg>
+- `Baddha konasana.jpg` —
+  <https://commons.wikimedia.org/wiki/File:Baddha_konasana.jpg>
+- `Viparita-Karani Yoga-Asana Nina-Mel.jpg` —
+  <https://commons.wikimedia.org/wiki/File:Viparita-Karani_Yoga-Asana_Nina-Mel.jpg>
 
 ## Notes and limits
 
