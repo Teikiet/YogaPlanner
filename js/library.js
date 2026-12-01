@@ -46,7 +46,7 @@ export async function initLibrary(elements, hooks = {}) {
 }
 
 async function loadPoses() {
-  const response = await fetch('./poses/poses.json', { cache: 'no-cache' });
+  const response = await fetch(`./poses/poses.json?v=${Date.now()}`, { cache: 'no-store' });
   if (!response.ok) {
     throw new Error(`Could not load poses/poses.json (HTTP ${response.status}).`);
   }
@@ -54,21 +54,48 @@ async function loadPoses() {
   const data = await response.json();
   if (!Array.isArray(data)) throw new Error('poses/poses.json must contain an array.');
 
-  state.builtIn = data
-    .filter((pose) => pose && pose.id && pose.name && pose.file)
-    .map((pose) => ({
-      id: String(pose.id),
-      name: String(pose.name),
-      sanskrit: pose.sanskrit ? String(pose.sanskrit) : '',
-      category: pose.category ? String(pose.category) : 'Other',
-      file: String(pose.file),
-      custom: false,
-    }));
+  state.builtIn = data.filter(isValidPose).map((pose) => normaliseBuiltIn(pose));
 
   state.custom = await loadCustomPoses();
   rebuildIndex();
   renderCategories();
   renderGrid();
+}
+
+function isValidPose(pose) {
+  return Boolean(pose && pose.id && pose.name && pose.file);
+}
+
+function normaliseBuiltIn(pose) {
+  return {
+    id: String(pose.id),
+    name: String(pose.name),
+    sanskrit: pose.sanskrit ? String(pose.sanskrit) : '',
+    category: pose.category ? String(pose.category) : 'Other',
+    file: String(pose.file),
+    custom: false,
+    previewDataUrl: '',
+  };
+}
+
+/**
+ * Replace the built-in pose list after the admin publishes.
+ * `previews` maps a file name to a local data URL so the admin sees new images at once.
+ */
+export function applyPoseManifest(poses, previews = new Map()) {
+  state.builtIn = (Array.isArray(poses) ? poses : [])
+    .filter(isValidPose)
+    .map((pose) => {
+      const entry = normaliseBuiltIn(pose);
+      const preview = previews.get(entry.file);
+      if (preview) entry.previewDataUrl = preview;
+      return entry;
+    });
+
+  rebuildIndex();
+  renderCategories();
+  renderGrid();
+  state.hooks.onBuiltInPosesChanged?.();
 }
 
 async function loadCustomPoses() {
@@ -219,6 +246,7 @@ function createTile(pose) {
 
 export function getPoseImageSrc(pose) {
   if (!pose) return '';
+  if (pose.previewDataUrl) return pose.previewDataUrl;
   if (pose.imageData) return pose.imageData;
   if (!pose.file) return '';
   if (/^(https?:|data:|blob:|\/)/i.test(pose.file)) return pose.file;
@@ -302,6 +330,34 @@ function loadImage(src) {
 }
 
 async function downscaleToPng(file) {
+  const { dataUrl } = await resizeImage(file, { mimeType: 'image/png' });
+  return dataUrl;
+}
+
+/**
+ * Prepare a pose image for the repository: downscale to at most 600 px on the longest side.
+ * PNG stays PNG; JPEG and WebP become JPEG at quality 0.85.
+ */
+export async function preparePoseImage(file) {
+  if (!file) throw new Error('Choose an image file.');
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+    throw new Error('Choose a PNG, JPEG, or WebP image.');
+  }
+  if (file.size > MAX_FILE_BYTES) throw new Error('That image is larger than 12 MB.');
+
+  const isPng = file.type === 'image/png';
+  const mimeType = isPng ? 'image/png' : 'image/jpeg';
+  const extension = isPng ? 'png' : 'jpg';
+
+  const { dataUrl, width, height } = await resizeImage(file, {
+    mimeType,
+    quality: isPng ? undefined : 0.85,
+  });
+
+  return { dataUrl, base64: dataUrl.split(',')[1], mimeType, extension, width, height };
+}
+
+async function resizeImage(file, { maxEdge = MAX_IMAGE_EDGE, mimeType = 'image/png', quality } = {}) {
   const objectUrl = URL.createObjectURL(file);
   try {
     const image = await loadImage(objectUrl);
@@ -310,7 +366,7 @@ async function downscaleToPng(file) {
 
     if (!width || !height) throw new Error('That image has no readable dimensions.');
 
-    const scale = Math.min(1, MAX_IMAGE_EDGE / Math.max(width, height));
+    const scale = Math.min(1, maxEdge / Math.max(width, height));
     const targetWidth = Math.max(1, Math.round(width * scale));
     const targetHeight = Math.max(1, Math.round(height * scale));
 
@@ -323,7 +379,11 @@ async function downscaleToPng(file) {
     context.fillRect(0, 0, targetWidth, targetHeight);
     context.drawImage(image, 0, 0, targetWidth, targetHeight);
 
-    return canvas.toDataURL('image/png');
+    return {
+      dataUrl: canvas.toDataURL(mimeType, quality),
+      width: targetWidth,
+      height: targetHeight,
+    };
   } finally {
     URL.revokeObjectURL(objectUrl);
   }

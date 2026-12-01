@@ -3,6 +3,7 @@ import * as library from './library.js';
 import * as sequence from './sequence.js';
 import { downloadSequencePdf } from './pdf.js';
 import { buildExportPayload, downloadJson, exportFilename, readImportFile } from './importExport.js';
+import './admin.js';
 
 const byId = (id) => document.getElementById(id);
 
@@ -131,6 +132,7 @@ async function boot() {
       onRenameCustomPose: (pose) => openRenameDialog(pose),
       onDeleteCustomPose: (pose) => requestDeleteCustomPose(pose),
       onCustomPosesChanged: () => sequence.refreshCards(),
+      onBuiltInPosesChanged: () => sequence.refreshCards(),
     }
   );
 

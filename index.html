@@ -98,6 +98,7 @@
 
   <footer class="pagefoot">
     <p>Saved in this browser only. <strong>Export JSON</strong> is your backup.</p>
+    <p class="pagefoot__admin"><a href="#admin" id="admin-link">Admin</a></p>
   </footer>
 
   <dialog class="dialog" id="dialog-pdf" aria-labelledby="pdf-title">
@@ -184,6 +185,97 @@
     <div class="dialog__actions">
       <button type="button" class="btn" id="confirm-cancel" autofocus>Cancel</button>
       <button type="button" class="btn btn--danger" id="confirm-ok">Delete</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog dialog--admin" id="dialog-admin" aria-labelledby="admin-title">
+    <div class="admin">
+      <header class="admin__head">
+        <h2 id="admin-title">Admin mode</h2>
+        <button type="button" class="btn btn--small" data-close>Close</button>
+      </header>
+
+      <div class="admin__body">
+        <section class="admin__signin" id="admin-signin">
+          <p class="muted">
+            Publish poses for everyone by signing in with a GitHub fine-grained token that has
+            <strong>Contents: Read and write</strong> for this repository. The token stays in this
+            browser and is only sent to api.github.com.
+          </p>
+          <form id="admin-signin-form">
+            <label class="field">
+              <span class="field__label">GitHub token</span>
+              <input type="password" id="admin-token" autocomplete="off" spellcheck="false"
+                     placeholder="github_pat_…" required>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="admin-remember">
+              <span>Remember on this device</span>
+            </label>
+            <p class="form-error" id="admin-signin-error" role="alert" hidden></p>
+            <div class="dialog__actions dialog__actions--spread">
+              <a class="admin__help" href="https://github.com/settings/tokens?type=beta"
+                 target="_blank" rel="noopener">How to create a token</a>
+              <button type="submit" class="btn btn--primary" id="admin-signin-submit">Sign in</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="admin__workspace" id="admin-workspace" hidden>
+          <div class="admin__toolbar">
+            <p class="muted admin__status" id="admin-status" role="status"></p>
+            <button type="button" class="btn btn--small" id="admin-signout">Sign out</button>
+          </div>
+
+          <div class="admin__grid">
+            <div class="admin__list-wrap">
+              <h3>Published poses</h3>
+              <p class="muted" id="admin-count"></p>
+              <ul class="admin-list" id="admin-pose-list"></ul>
+            </div>
+
+            <div class="admin__editor">
+              <h3 id="admin-editor-title">Add a pose</h3>
+              <form id="admin-pose-form">
+                <label class="field">
+                  <span class="field__label">Name</span>
+                  <input type="text" id="admin-name" maxlength="80" required>
+                </label>
+                <label class="field">
+                  <span class="field__label">Sanskrit name</span>
+                  <input type="text" id="admin-sanskrit" maxlength="80" placeholder="Optional">
+                </label>
+                <label class="field">
+                  <span class="field__label">Category</span>
+                  <select id="admin-category" required></select>
+                  <input type="text" id="admin-new-category" maxlength="40"
+                         placeholder="New category name" hidden>
+                </label>
+                <label class="field">
+                  <span class="field__label">Credit</span>
+                  <input type="text" id="admin-credit" maxlength="160" placeholder="Optional">
+                </label>
+                <label class="field">
+                  <span class="field__label">Image <span id="admin-image-hint">(required)</span></span>
+                  <input type="file" id="admin-image" accept="image/png,image/jpeg,image/webp">
+                </label>
+                <img class="admin-preview" id="admin-preview" alt="" hidden>
+                <p class="form-error" id="admin-form-error" role="alert" hidden></p>
+                <div class="admin__form-actions">
+                  <button type="button" class="btn btn--small" id="admin-reset">Clear</button>
+                  <button type="submit" class="btn btn--primary" id="admin-publish">Publish</button>
+                </div>
+              </form>
+              <div class="admin__danger">
+                <button type="button" class="btn btn--small btn--danger" id="admin-delete" hidden>
+                  Delete this pose
+                </button>
+                <p class="muted" id="admin-delete-warning" hidden></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   </dialog>
 

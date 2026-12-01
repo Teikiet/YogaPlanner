@@ -65,6 +65,55 @@ library. Custom poses can be renamed or deleted from their tile. You are warned 
 the current sequence before deleting it. Custom poses are private to your browser — they are only
 shared through Export/Import.
 
+## Admin mode (publish poses for everyone)
+
+The **Admin** link in the footer opens a panel that publishes pose changes straight to this
+repository with the GitHub Contents API. There is no backend: the “password” is a GitHub
+fine-grained personal access token, and GitHub rejects any write that the token is not allowed to
+make.
+
+### Create a token
+
+1. GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens →
+   Generate new token**.
+2. **Repository access:** *Only select repositories* → **YogaPlanner**.
+3. **Repository permissions → Contents → Read and write.** Leave everything else as *No access*.
+4. Set an **expiry date** and renew the token when it lapses.
+
+Paste the token into the admin panel. It is kept in `sessionStorage` for the tab, or in
+`localStorage` if you tick **Remember on this device**. **Sign out** clears both. The token is only
+ever sent to `api.github.com` — never written into the repository, the URL, the console, or an
+export file.
+
+### What the panel can do
+
+- **Add pose** – name (required), Sanskrit name, category (existing list or “New category…”),
+  optional credit, and an image (PNG, JPEG, or WebP, downscaled to 600 px). PNG stays PNG; JPEG and
+  WebP are re-encoded as JPEG at quality 0.85.
+- **Replace image** – pick a pose, choose a new file, publish. Every upload gets a new versioned
+  filename (for example `tree-pose-1764528000.png`), so browsers never show a stale photo. The old
+  file is deleted after the manifest is updated.
+- **Edit details** – name, Sanskrit name, category, and credit. The `id` never changes, so saved
+  sequences keep working.
+- **Delete pose** – press Delete, then Confirm delete. The entry and its image file are removed;
+  saved sequences that used it open with a missing image rather than breaking.
+
+Each publish commits directly to the branch in `js/config.js` (`main` by default) with a clear
+message such as `Add pose: Tree Pose`. The manifest is written before the old image is deleted, so
+`poses.json` never points at a missing file. Your own library updates immediately; everyone else
+sees it after GitHub Pages rebuilds, about a minute later.
+
+### More admins, and revoking access
+
+Add the person as a repository collaborator and let them create their own token — never share yours.
+To revoke access, delete the token on the same GitHub token page.
+
+### Notes
+
+- A fork must edit `js/config.js` (owner, repo, branch).
+- If publishing returns **403**, the token is missing **Contents: Read and write**.
+- Admin changes only become publicly visible once **GitHub Pages** is enabled (see below).
+
 ## Deploying to GitHub Pages
 
 1. Commit and push the project to a GitHub repository (the included folder structure is already the
@@ -82,6 +131,9 @@ index.html
 css/styles.css
 js/
   app.js          startup, toolbar, dialogs, autosave wiring
+  admin.js        admin mode: token sign-in and publishing
+  config.js       repository owner, name, and branch for admin mode
+  github.js       GitHub Contents API wrapper (get/put/delete)
   library.js      loads poses.json + custom poses, renders the library
   sequence.js     sequence state, add/remove/reorder/edit, sortable cards
   storage.js      IndexedDB wrapper (custom poses, saved sequences)
