@@ -245,7 +245,7 @@ function drawImageBox(ctx, image, x, y, width, height) {
     doc.setFillColor(COLORS.surface[0], COLORS.surface[1], COLORS.surface[2]);
     doc.rect(x, y, width, height, 'F');
     ctx.setFont(7, COLORS.muted);
-    doc.text('No image', x + width / 2, y + height / 2 + 1, { align: 'center' });
+    doc.text('No image yet', x + width / 2, y + height / 2 + 1, { align: 'center' });
     return;
   }
 

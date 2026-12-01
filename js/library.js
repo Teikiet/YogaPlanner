@@ -63,7 +63,7 @@ async function loadPoses() {
 }
 
 function isValidPose(pose) {
-  return Boolean(pose && pose.id && pose.name && pose.file);
+  return Boolean(pose && pose.id && pose.name);
 }
 
 function normaliseBuiltIn(pose) {
@@ -72,7 +72,7 @@ function normaliseBuiltIn(pose) {
     name: String(pose.name),
     sanskrit: pose.sanskrit ? String(pose.sanskrit) : '',
     category: pose.category ? String(pose.category) : 'Other',
-    file: String(pose.file),
+    file: pose.file ? String(pose.file) : '',
     custom: false,
     previewDataUrl: '',
   };
@@ -182,22 +182,31 @@ function createTile(pose) {
     `Add ${pose.name}${pose.sanskrit ? ` (${pose.sanskrit})` : ''} to the sequence`
   );
 
-  const image = document.createElement('img');
-  image.className = 'pose-tile__image';
-  image.src = getPoseImageSrc(pose);
-  image.alt = pose.name;
-  image.loading = 'lazy';
-  image.decoding = 'async';
-  image.addEventListener('error', () => {
-    image.remove();
-    tile.classList.add('pose-tile--missing');
-  });
+  const imageSource = getPoseImageSrc(pose);
 
   const name = document.createElement('span');
   name.className = 'pose-tile__name';
   name.textContent = pose.name;
 
-  main.append(image, name);
+  if (imageSource) {
+    const image = document.createElement('img');
+    image.className = 'pose-tile__image';
+    image.src = imageSource;
+    image.alt = pose.name;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.addEventListener('error', () => {
+      image.remove();
+      tile.classList.add('pose-tile--missing');
+    });
+    main.append(image, name);
+  } else {
+    tile.classList.add('pose-tile--no-image');
+    const placeholder = document.createElement('span');
+    placeholder.className = 'pose-tile__no-image';
+    placeholder.textContent = 'No image yet';
+    main.append(placeholder, name);
+  }
 
   if (pose.sanskrit) {
     const sanskrit = document.createElement('span');

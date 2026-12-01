@@ -41,6 +41,7 @@ backup.
 
 1. Add an image to `poses/` — PNG preferred, roughly square, about 600 px, white or transparent
    background. JPG also works. SVG files are rasterised through a canvas before they reach the PDF.
+   This step is optional: a pose without a `file` shows a “No image yet” placeholder until you add one.
 2. Add an entry to `poses/poses.json`:
 
    ```json
@@ -98,6 +99,10 @@ export file.
 - **Delete pose** – press Delete, then Confirm delete. The entry and its image file are removed;
   saved sequences that used it open with a missing image rather than breaking.
 
+Use the **Filter poses** box and the **Missing images only** toggle to work through the entries that
+still need a photo: select one, choose a file, and press **Publish changes**. A pose with no image
+shows a “No image yet” placeholder in the library, on sequence cards, and in the PDF.
+
 Each publish commits directly to the branch in `js/config.js` (`main` by default) with a clear
 message such as `Add pose: Tree Pose`. The manifest is written before the old image is deleted, so
 `poses.json` never points at a missing file. Your own library updates immediately; everyone else
@@ -150,9 +155,15 @@ vendor/
 
 ## Placeholder images
 
-The 21 starter poses use photos mirrored from Wikimedia Commons so the app is demonstrable out of
-the box. They are placeholders: check each file page for licensing and replace them with your own
-images before publishing the site publicly.
+The library ships with **141 built-in poses**: 121 yoga asanas and 20 free-weight exercises, across
+Warm-up, Standing, Balance, Seated, Backbend, Twist, Hip Opener, Core, Inversion, Restorative and
+Weights.
+
+**21 of them have placeholder photos** mirrored from Wikimedia Commons, so the app is demonstrable out
+of the box. Check each file page for licensing and replace them with your own images before
+publishing publicly. The other 120 entries (the newer asanas and all the free-weight exercises) have
+**no image yet** — they show a neutral placeholder, and you add a photo for any of them from
+**Admin mode** (see below).
 
 - `Downward-Facing-Dog.JPG` — <https://commons.wikimedia.org/wiki/File:Downward-Facing-Dog.JPG>
 - `Virabhadrasana II - Warrior II Pose.jpg` —

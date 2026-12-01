@@ -166,5 +166,694 @@
     "file": "legs-up-wall.jpg",
     "category": "Restorative",
     "credit": "Placeholder photo from Wikimedia Commons (“Viparita-Karani Yoga-Asana Nina-Mel”)"
+  },
+  {
+    "id": "cat-cow",
+    "name": "Cat–Cow",
+    "sanskrit": "Marjaryāsana–Bitilāsana",
+    "category": "Warm-up"
+  },
+  {
+    "id": "thread-the-needle",
+    "name": "Thread the Needle",
+    "sanskrit": "Parśva Bālāsana",
+    "category": "Warm-up"
+  },
+  {
+    "id": "sun-salutation-a",
+    "name": "Sun Salutation A",
+    "sanskrit": "Sūrya Namaskāra A",
+    "category": "Warm-up"
+  },
+  {
+    "id": "sun-salutation-b",
+    "name": "Sun Salutation B",
+    "sanskrit": "Sūrya Namaskāra B",
+    "category": "Warm-up"
+  },
+  {
+    "id": "high-lunge",
+    "name": "High Lunge",
+    "category": "Standing"
+  },
+  {
+    "id": "low-lunge",
+    "name": "Low Lunge",
+    "sanskrit": "Añjaneyāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "pyramid-pose",
+    "name": "Pyramid Pose",
+    "sanskrit": "Pārśvottānāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "extended-side-angle",
+    "name": "Extended Side Angle",
+    "sanskrit": "Utthita Pārśvakoṇāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "revolved-triangle",
+    "name": "Revolved Triangle",
+    "sanskrit": "Parivṛtta Trikoṇāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "revolved-side-angle",
+    "name": "Revolved Side Angle",
+    "sanskrit": "Parivṛtta Pārśvakoṇāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "wide-legged-forward-fold",
+    "name": "Wide-Legged Forward Fold",
+    "sanskrit": "Prasārita Pādottānāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "goddess-pose",
+    "name": "Goddess Pose",
+    "sanskrit": "Utkaṭa Koṇāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "eagle-pose",
+    "name": "Eagle Pose",
+    "sanskrit": "Garuḍāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "dancer-pose",
+    "name": "Dancer Pose",
+    "sanskrit": "Naṭarājāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "standing-forward-fold",
+    "name": "Standing Forward Fold",
+    "sanskrit": "Uttānāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "half-forward-fold",
+    "name": "Half Forward Fold",
+    "sanskrit": "Ardha Uttānāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "upward-salute",
+    "name": "Upward Salute",
+    "sanskrit": "Ūrdhva Hastāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "side-lunge",
+    "name": "Side Lunge",
+    "sanskrit": "Skandāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "standing-split",
+    "name": "Standing Split",
+    "sanskrit": "Ūrdhva Prasārita Eka Pādāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "reverse-warrior",
+    "name": "Reverse Warrior",
+    "sanskrit": "Viparīta Vīrabhadrāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "half-chair",
+    "name": "Half Chair",
+    "sanskrit": "Ardha Utkaṭāsana",
+    "category": "Standing"
+  },
+  {
+    "id": "airplane-pose",
+    "name": "Airplane Pose",
+    "category": "Standing"
+  },
+  {
+    "id": "cossack-squat",
+    "name": "Cossack Squat",
+    "category": "Standing"
+  },
+  {
+    "id": "standing-figure-four",
+    "name": "Standing Figure Four",
+    "category": "Standing"
+  },
+  {
+    "id": "half-moon",
+    "name": "Half Moon",
+    "sanskrit": "Ardha Chandrāsana",
+    "category": "Balance"
+  },
+  {
+    "id": "warrior-iii",
+    "name": "Warrior III",
+    "sanskrit": "Vīrabhadrāsana III",
+    "category": "Balance"
+  },
+  {
+    "id": "extended-hand-to-big-toe",
+    "name": "Extended Hand-to-Big-Toe",
+    "sanskrit": "Utthita Hasta Pādāṅguṣṭhāsana",
+    "category": "Balance"
+  },
+  {
+    "id": "toe-stand",
+    "name": "Toe Stand",
+    "category": "Balance"
+  },
+  {
+    "id": "crow-pose",
+    "name": "Crow Pose",
+    "sanskrit": "Bakāsana",
+    "category": "Balance"
+  },
+  {
+    "id": "side-crow",
+    "name": "Side Crow",
+    "sanskrit": "Pārśva Bakāsana",
+    "category": "Balance"
+  },
+  {
+    "id": "eight-angle-pose",
+    "name": "Eight-Angle Pose",
+    "sanskrit": "Aṣṭāvakrāsana",
+    "category": "Balance"
+  },
+  {
+    "id": "firefly-pose",
+    "name": "Firefly Pose",
+    "sanskrit": "Ṭiṭṭibhāsana",
+    "category": "Balance"
+  },
+  {
+    "id": "bird-of-paradise",
+    "name": "Bird of Paradise",
+    "sanskrit": "Svarga Dvijāsana",
+    "category": "Balance"
+  },
+  {
+    "id": "one-legged-crow",
+    "name": "One-Legged Crow",
+    "sanskrit": "Eka Pāda Bakāsana",
+    "category": "Balance"
+  },
+  {
+    "id": "big-toe-pose",
+    "name": "Big Toe Pose",
+    "sanskrit": "Pādāṅguṣṭhāsana",
+    "category": "Balance"
+  },
+  {
+    "id": "flying-pigeon",
+    "name": "Flying Pigeon",
+    "sanskrit": "Eka Pāda Galavāsana",
+    "category": "Balance"
+  },
+  {
+    "id": "staff-pose",
+    "name": "Staff Pose",
+    "sanskrit": "Daṇḍāsana",
+    "category": "Seated"
+  },
+  {
+    "id": "easy-pose",
+    "name": "Easy Pose",
+    "sanskrit": "Sukhāsana",
+    "category": "Seated"
+  },
+  {
+    "id": "lotus-pose",
+    "name": "Lotus Pose",
+    "sanskrit": "Padmāsana",
+    "category": "Seated"
+  },
+  {
+    "id": "half-lotus",
+    "name": "Half Lotus",
+    "sanskrit": "Ardha Padmāsana",
+    "category": "Seated"
+  },
+  {
+    "id": "hero-pose",
+    "name": "Hero Pose",
+    "sanskrit": "Vīrāsana",
+    "category": "Seated"
+  },
+  {
+    "id": "cow-face-pose",
+    "name": "Cow Face Pose",
+    "sanskrit": "Gomukhāsana",
+    "category": "Seated"
+  },
+  {
+    "id": "head-to-knee",
+    "name": "Head-to-Knee",
+    "sanskrit": "Jānu Śīrṣāsana",
+    "category": "Seated"
+  },
+  {
+    "id": "wide-legged-seated-fold",
+    "name": "Wide-Legged Seated Fold",
+    "sanskrit": "Upaviṣṭha Koṇāsana",
+    "category": "Seated"
+  },
+  {
+    "id": "tortoise-pose",
+    "name": "Tortoise Pose",
+    "sanskrit": "Kūrmāsana",
+    "category": "Seated"
+  },
+  {
+    "id": "deer-pose",
+    "name": "Deer Pose",
+    "sanskrit": "Mṛgāsana",
+    "category": "Seated"
+  },
+  {
+    "id": "compass-pose",
+    "name": "Compass Pose",
+    "sanskrit": "Parivṛtta Sūrya Yantrāsana",
+    "category": "Seated"
+  },
+  {
+    "id": "cradle-pose",
+    "name": "Cradle Pose",
+    "category": "Seated"
+  },
+  {
+    "id": "heron-pose",
+    "name": "Heron Pose",
+    "sanskrit": "Krauñcāsana",
+    "category": "Seated"
+  },
+  {
+    "id": "marichyasana-i",
+    "name": "Marichyasana I",
+    "sanskrit": "Marīcyāsana I",
+    "category": "Seated"
+  },
+  {
+    "id": "upward-dog",
+    "name": "Upward Dog",
+    "sanskrit": "Ūrdhva Mukha Śvānāsana",
+    "category": "Backbend"
+  },
+  {
+    "id": "wheel-pose",
+    "name": "Wheel Pose",
+    "sanskrit": "Ūrdhva Dhanurāsana",
+    "category": "Backbend"
+  },
+  {
+    "id": "bow-pose",
+    "name": "Bow Pose",
+    "sanskrit": "Dhanurāsana",
+    "category": "Backbend"
+  },
+  {
+    "id": "locust-pose",
+    "name": "Locust Pose",
+    "sanskrit": "Śalabhāsana",
+    "category": "Backbend"
+  },
+  {
+    "id": "half-locust",
+    "name": "Half Locust",
+    "sanskrit": "Ardha Śalabhāsana",
+    "category": "Backbend"
+  },
+  {
+    "id": "sphinx-pose",
+    "name": "Sphinx Pose",
+    "sanskrit": "Sālamba Bhujaṅgāsana",
+    "category": "Backbend"
+  },
+  {
+    "id": "fish-pose",
+    "name": "Fish Pose",
+    "sanskrit": "Matsyāsana",
+    "category": "Backbend"
+  },
+  {
+    "id": "wild-thing",
+    "name": "Wild Thing",
+    "sanskrit": "Camatkārāsana",
+    "category": "Backbend"
+  },
+  {
+    "id": "scorpion-pose",
+    "name": "Scorpion Pose",
+    "sanskrit": "Vṛścikāsana",
+    "category": "Backbend"
+  },
+  {
+    "id": "one-legged-wheel",
+    "name": "One-Legged Wheel",
+    "sanskrit": "Eka Pāda Ūrdhva Dhanurāsana",
+    "category": "Backbend"
+  },
+  {
+    "id": "reverse-tabletop",
+    "name": "Reverse Tabletop",
+    "sanskrit": "Ardha Pūrvottānāsana",
+    "category": "Backbend"
+  },
+  {
+    "id": "standing-backbend",
+    "name": "Standing Backbend",
+    "sanskrit": "Anuvittāsana",
+    "category": "Backbend"
+  },
+  {
+    "id": "supine-twist",
+    "name": "Supine Twist",
+    "sanskrit": "Supta Matsyendrāsana",
+    "category": "Twist"
+  },
+  {
+    "id": "revolved-chair",
+    "name": "Revolved Chair",
+    "sanskrit": "Parivṛtta Utkaṭāsana",
+    "category": "Twist"
+  },
+  {
+    "id": "marichyasana-iii",
+    "name": "Marichyasana III",
+    "sanskrit": "Marīcyāsana III",
+    "category": "Twist"
+  },
+  {
+    "id": "bharadvajasana",
+    "name": "Bharadvajasana",
+    "sanskrit": "Bharadvājāsana",
+    "category": "Twist"
+  },
+  {
+    "id": "jathara-parivartanasana",
+    "name": "Jathara Parivartanasana",
+    "sanskrit": "Jaṭhara Parivartanāsana",
+    "category": "Twist"
+  },
+  {
+    "id": "revolved-head-to-knee",
+    "name": "Revolved Head-to-Knee",
+    "sanskrit": "Parivṛtta Jānu Śīrṣāsana",
+    "category": "Twist"
+  },
+  {
+    "id": "revolved-wide-legged-fold",
+    "name": "Revolved Wide-Legged Fold",
+    "sanskrit": "Parivṛtta Prasārita Pādottānāsana",
+    "category": "Twist"
+  },
+  {
+    "id": "twisted-lunge",
+    "name": "Twisted Lunge",
+    "sanskrit": "Parivṛtta Añjaneyāsana",
+    "category": "Twist"
+  },
+  {
+    "id": "pigeon-pose",
+    "name": "Pigeon Pose",
+    "sanskrit": "Eka Pāda Rājakapotāsana",
+    "category": "Hip Opener"
+  },
+  {
+    "id": "lizard-pose",
+    "name": "Lizard Pose",
+    "sanskrit": "Utthān Pṛṣṭhāsana",
+    "category": "Hip Opener"
+  },
+  {
+    "id": "frog-pose",
+    "name": "Frog Pose",
+    "sanskrit": "Maṇḍūkāsana",
+    "category": "Hip Opener"
+  },
+  {
+    "id": "happy-baby",
+    "name": "Happy Baby",
+    "sanskrit": "Ānanda Bālāsana",
+    "category": "Hip Opener"
+  },
+  {
+    "id": "reclined-butterfly",
+    "name": "Reclined Butterfly",
+    "sanskrit": "Supta Baddha Koṇāsana",
+    "category": "Hip Opener"
+  },
+  {
+    "id": "garland-pose",
+    "name": "Garland Pose",
+    "sanskrit": "Mālāsana",
+    "category": "Hip Opener"
+  },
+  {
+    "id": "double-pigeon",
+    "name": "Double Pigeon",
+    "sanskrit": "Agnistambhāsana",
+    "category": "Hip Opener"
+  },
+  {
+    "id": "splits",
+    "name": "Splits",
+    "sanskrit": "Hanumānāsana",
+    "category": "Hip Opener"
+  },
+  {
+    "id": "side-plank",
+    "name": "Side Plank",
+    "sanskrit": "Vasiṣṭhāsana",
+    "category": "Core"
+  },
+  {
+    "id": "forearm-plank",
+    "name": "Forearm Plank",
+    "category": "Core"
+  },
+  {
+    "id": "forearm-side-plank",
+    "name": "Forearm Side Plank",
+    "category": "Core"
+  },
+  {
+    "id": "half-boat",
+    "name": "Half Boat",
+    "sanskrit": "Ardha Nāvāsana",
+    "category": "Core"
+  },
+  {
+    "id": "full-boat",
+    "name": "Full Boat",
+    "sanskrit": "Paripūrṇa Nāvāsana",
+    "category": "Core"
+  },
+  {
+    "id": "upward-plank",
+    "name": "Upward Plank",
+    "sanskrit": "Pūrvottānāsana",
+    "category": "Core"
+  },
+  {
+    "id": "scale-pose",
+    "name": "Scale Pose",
+    "sanskrit": "Tolāsana",
+    "category": "Core"
+  },
+  {
+    "id": "lolasana",
+    "name": "Lolasana",
+    "sanskrit": "Lolāsana",
+    "category": "Core"
+  },
+  {
+    "id": "peacock-pose",
+    "name": "Peacock Pose",
+    "sanskrit": "Mayūrāsana",
+    "category": "Core"
+  },
+  {
+    "id": "headstand",
+    "name": "Headstand",
+    "sanskrit": "Śīrṣāsana",
+    "category": "Inversion"
+  },
+  {
+    "id": "tripod-headstand",
+    "name": "Tripod Headstand",
+    "category": "Inversion"
+  },
+  {
+    "id": "forearm-stand",
+    "name": "Forearm Stand",
+    "sanskrit": "Piñcha Mayūrāsana",
+    "category": "Inversion"
+  },
+  {
+    "id": "handstand",
+    "name": "Handstand",
+    "sanskrit": "Adho Mukha Vṛkṣāsana",
+    "category": "Inversion"
+  },
+  {
+    "id": "shoulder-stand",
+    "name": "Shoulder Stand",
+    "sanskrit": "Sarvāṅgāsana",
+    "category": "Inversion"
+  },
+  {
+    "id": "plow-pose",
+    "name": "Plow Pose",
+    "sanskrit": "Halāsana",
+    "category": "Inversion"
+  },
+  {
+    "id": "dolphin-pose",
+    "name": "Dolphin Pose",
+    "sanskrit": "Ardha Piñcha Mayūrāsana",
+    "category": "Inversion"
+  },
+  {
+    "id": "crocodile-pose",
+    "name": "Crocodile Pose",
+    "sanskrit": "Makarāsana",
+    "category": "Restorative"
+  },
+  {
+    "id": "supported-child",
+    "name": "Supported Child",
+    "category": "Restorative"
+  },
+  {
+    "id": "side-lying-rest",
+    "name": "Side-Lying Rest",
+    "category": "Restorative"
+  },
+  {
+    "id": "supported-bridge",
+    "name": "Supported Bridge",
+    "sanskrit": "Sālamba Setu Bandhāsana",
+    "category": "Restorative"
+  },
+  {
+    "id": "supported-corpse",
+    "name": "Supported Corpse",
+    "sanskrit": "Sālamba Śavāsana",
+    "category": "Restorative"
+  },
+  {
+    "id": "reclined-hand-to-big-toe",
+    "name": "Reclined Hand-to-Big-Toe",
+    "sanskrit": "Supta Pādāṅguṣṭhāsana",
+    "category": "Restorative"
+  },
+  {
+    "id": "dumbbell-goblet-squat",
+    "name": "Dumbbell Goblet Squat",
+    "category": "Weights"
+  },
+  {
+    "id": "dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian Deadlift",
+    "category": "Weights"
+  },
+  {
+    "id": "dumbbell-bench-press",
+    "name": "Dumbbell Bench Press",
+    "category": "Weights"
+  },
+  {
+    "id": "dumbbell-one-arm-row",
+    "name": "Dumbbell One-Arm Row",
+    "category": "Weights"
+  },
+  {
+    "id": "dumbbell-shoulder-press",
+    "name": "Dumbbell Shoulder Press",
+    "category": "Weights"
+  },
+  {
+    "id": "dumbbell-lateral-raise",
+    "name": "Dumbbell Lateral Raise",
+    "category": "Weights"
+  },
+  {
+    "id": "dumbbell-bicep-curl",
+    "name": "Dumbbell Bicep Curl",
+    "category": "Weights"
+  },
+  {
+    "id": "dumbbell-triceps-extension",
+    "name": "Dumbbell Triceps Extension",
+    "category": "Weights"
+  },
+  {
+    "id": "dumbbell-reverse-lunge",
+    "name": "Dumbbell Reverse Lunge",
+    "category": "Weights"
+  },
+  {
+    "id": "dumbbell-step-up",
+    "name": "Dumbbell Step-Up",
+    "category": "Weights"
+  },
+  {
+    "id": "dumbbell-chest-fly",
+    "name": "Dumbbell Chest Fly",
+    "category": "Weights"
+  },
+  {
+    "id": "dumbbell-pullover",
+    "name": "Dumbbell Pullover",
+    "category": "Weights"
+  },
+  {
+    "id": "dumbbell-shrug",
+    "name": "Dumbbell Shrug",
+    "category": "Weights"
+  },
+  {
+    "id": "dumbbell-thruster",
+    "name": "Dumbbell Thruster",
+    "category": "Weights"
+  },
+  {
+    "id": "bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
+    "category": "Weights"
+  },
+  {
+    "id": "farmers-carry",
+    "name": "Farmer's Carry",
+    "category": "Weights"
+  },
+  {
+    "id": "kettlebell-swing",
+    "name": "Kettlebell Swing",
+    "category": "Weights"
+  },
+  {
+    "id": "turkish-get-up",
+    "name": "Turkish Get-Up",
+    "category": "Weights"
+  },
+  {
+    "id": "barbell-back-squat",
+    "name": "Barbell Back Squat",
+    "category": "Weights"
+  },
+  {
+    "id": "barbell-deadlift",
+    "name": "Barbell Deadlift",
+    "category": "Weights"
   }
 ]

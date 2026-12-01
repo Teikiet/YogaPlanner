@@ -21,6 +21,8 @@ const state = {
   previewUrl: '',
   busy: false,
   deleteArmed: false,
+  filterQuery: '',
+  filterMissing: false,
 };
 
 let els = null;
@@ -44,6 +46,8 @@ function collectElements() {
     signout: byId('admin-signout'),
     count: byId('admin-count'),
     list: byId('admin-pose-list'),
+    filter: byId('admin-filter'),
+    filterMissing: byId('admin-filter-missing'),
     editorTitle: byId('admin-editor-title'),
     form: byId('admin-pose-form'),
     name: byId('admin-name'),
@@ -183,6 +187,15 @@ function initAdmin() {
   els.image.addEventListener('change', onImageChange);
   els.remove.addEventListener('click', onDelete);
 
+  els.filter.addEventListener('input', () => {
+    state.filterQuery = els.filter.value;
+    renderList();
+  });
+  els.filterMissing.addEventListener('change', () => {
+    state.filterMissing = els.filterMissing.checked;
+    renderList();
+  });
+
   if (window.location.hash === '#admin') openAdmin();
 }
 
@@ -304,37 +317,56 @@ function signOut() {
 
 /* ---------- list and categories ---------- */
 
+function visiblePoses() {
+  const query = state.filterQuery.trim().toLowerCase();
+  return state.poses.filter((pose) => {
+    if (state.filterMissing && pose.file) return false;
+    if (!query) return true;
+    return [pose.name, pose.sanskrit, pose.category].some((value) =>
+      String(value || '').toLowerCase().includes(query)
+    );
+  });
+}
+
 function renderList() {
   els.list.replaceChildren();
 
-  const count = state.poses.length;
-  els.count.textContent = `${count} ${count === 1 ? 'pose' : 'poses'}`;
+  const visible = visiblePoses();
+  els.count.textContent = `Showing ${visible.length} of ${state.poses.length} poses`;
 
-  for (const pose of state.poses) {
+  for (const pose of visible) {
     const item = document.createElement('li');
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'admin-pose__button';
     button.setAttribute('aria-pressed', String(pose.id === state.selectedId));
 
-    const image = document.createElement('img');
-    image.src = state.previews.get(pose.file) || rawUrl(pose.file);
-    image.alt = pose.name;
-    image.loading = 'lazy';
+    const preview = state.previews.get(pose.file) || (pose.file ? rawUrl(pose.file) : '');
+    let thumb;
+    if (preview) {
+      thumb = document.createElement('img');
+      thumb.src = preview;
+      thumb.alt = pose.name;
+      thumb.loading = 'lazy';
+    } else {
+      thumb = document.createElement('span');
+      thumb.className = 'admin-pose__noimage';
+      thumb.textContent = 'No image';
+    }
 
     const text = document.createElement('span');
     text.className = 'admin-pose__text';
     const name = document.createElement('strong');
     name.textContent = pose.name;
     const sub = document.createElement('span');
-    sub.textContent = pose.sanskrit || pose.file;
+    sub.textContent = pose.sanskrit || pose.file || 'No image yet';
     text.append(name, sub);
 
     const badge = document.createElement('span');
     badge.className = 'admin-pose__category';
     badge.textContent = pose.category || 'Other';
 
-    button.append(image, text, badge);
+    button.append(thumb, text, badge);
     button.addEventListener('click', () => {
       if (!state.busy) selectPose(pose.id);
     });
@@ -385,8 +417,12 @@ function selectPose(poseId) {
   els.sanskrit.value = pose.sanskrit || '';
   els.credit.value = pose.credit || '';
   renderCategoryOptions(pose.category);
-  els.imageHint.textContent = '(leave blank to keep the current image)';
-  showPreview(state.previews.get(pose.file) || rawUrl(pose.file), pose.name);
+  const preview = state.previews.get(pose.file) || (pose.file ? rawUrl(pose.file) : '');
+  if (preview) showPreview(preview, pose.name);
+  else hidePreview();
+  els.imageHint.textContent = pose.file
+    ? '(leave blank to keep the current image)'
+    : '(choose a file to add an image)';
   els.editorTitle.textContent = `Edit pose: ${pose.name}`;
   els.remove.hidden = false;
   clearFormError();

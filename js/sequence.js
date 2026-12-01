@@ -296,16 +296,17 @@ function createCard(item, index) {
   head.append(order, handle);
 
   const figure = el('div', 'card__figure');
-  if (pose) {
+  const imageSource = pose ? state.hooks.getPoseImageSrc(pose) : '';
+  if (imageSource) {
     const image = el('img', 'card__image');
-    image.src = state.hooks.getPoseImageSrc(pose);
+    image.src = imageSource;
     image.alt = pose.name;
     image.loading = 'lazy';
     image.decoding = 'async';
     image.draggable = false;
     figure.append(image);
   } else {
-    figure.append(el('span', 'card__missing', 'Image unavailable'));
+    figure.append(el('span', 'card__missing', pose ? 'No image yet' : 'Image unavailable'));
   }
 
   const body = el('div', 'card__body');

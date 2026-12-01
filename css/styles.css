@@ -915,7 +915,43 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  margin-bottom: 10px;
+}
+
+.admin__filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
   margin-bottom: 14px;
+}
+
+.admin-pose__noimage {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  background: #f7f9f6;
+  color: var(--muted);
+  font-size: 9.5px;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.pose-tile__no-image {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px dashed var(--border);
+  border-radius: 7px;
+  background: #f7f9f6;
+  color: var(--muted);
+  font-size: 10.5px;
+  text-align: center;
 }
 
 .admin__status {
